@@ -321,8 +321,9 @@ EAGLView *eaglview = nil;
     for (UITouch *myTouch in t)
     {
         CGPoint touchLocation = [myTouch locationInView:self];
-        
-        if ([[UIDevice currentDevice] orientation] == UIDeviceOrientationLandscapeLeft) {
+
+        UIDeviceOrientation deviceOrientation = [[UIDevice currentDevice] orientation];
+        if (deviceOrientation == UIDeviceOrientationLandscapeLeft || deviceOrientation == UIDeviceOrientationPortrait) {
             points[ 2 * touchCount + 1 ] = self.bounds.size.width - (self.bounds.size.width - touchLocation.x);
             points[ 2 * touchCount + 0 ] = self.bounds.size.height - touchLocation.y;
         } else {
